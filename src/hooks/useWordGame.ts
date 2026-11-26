@@ -21,13 +21,16 @@ export function useWordGame() {
   const [lastRejectedWord, setLastRejectedWord] = useState<string | null>(null);
 
   const finishGame = useCallback(() => {
+
+    if(isLoading) return;
+
     setState((prev) =>
       prev.status === 'finished' ? prev : { ...prev, status: 'finished', error: null },
     );
     setLastRejectedWord(null);
-  }, []);
+  }, [isLoading]);
 
-  const { timeLeft, isRunning, reset: resetTimer, stop: stopTimer } = useTimer({
+  const { timeLeft, isRunning, reset: resetTimer, stop: stopTimer, pause: pauseTimer, resume: resumeTimer } = useTimer({
     onTimeout: finishGame,
   });
 
@@ -53,11 +56,13 @@ export function useWordGame() {
       }
 
       setIsLoading(true);
+      pauseTimer();
       try {
         const exists = await validateWord(word);
 
         if (!exists) {
           setError('not_found', word);
+          resumeTimer();
           return false;
         }
 
@@ -74,12 +79,13 @@ export function useWordGame() {
         return true;
       } catch {
         setError('network', word);
+        resetTimer();
         return false;
       } finally {
         setIsLoading(false);
       }
     },
-    [state.chain, state.status, isLoading, setError, resetTimer],
+    [state.chain, state.status, isLoading, setError, resetTimer, pauseTimer, resumeTimer],
   );
 
   const resetGame = useCallback(() => {

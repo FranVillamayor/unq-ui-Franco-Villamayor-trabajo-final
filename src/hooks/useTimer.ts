@@ -10,6 +10,7 @@ interface UseTimerOptions {
 export function useTimer({ duration = DEFAULT_DURATION, onTimeout }: UseTimerOptions) {
   const [timeLeft, setTimeLeft] = useState(duration);
   const [isRunning, setIsRunning] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const onTimeoutRef = useRef(onTimeout);
 
   useEffect(() => {
@@ -17,7 +18,7 @@ export function useTimer({ duration = DEFAULT_DURATION, onTimeout }: UseTimerOpt
   }, [onTimeout]);
 
   useEffect(() => {
-    if (!isRunning) return;
+    if (!isRunning || isPaused) return;
 
     if (timeLeft <= 0) {
       setIsRunning(false);
@@ -30,18 +31,23 @@ export function useTimer({ duration = DEFAULT_DURATION, onTimeout }: UseTimerOpt
     }, 1000);
 
     return () => window.clearTimeout(id);
-  }, [isRunning, timeLeft]);
+  }, [isRunning, isPaused, timeLeft]);
 
 
   const reset = useCallback(() => {
     setTimeLeft(duration);
     setIsRunning(true);
+    setIsPaused(false);
   }, [duration]);
 
 
   const stop = useCallback(() => {
     setIsRunning(false);
+    setIsPaused(false);
   }, []);
 
-  return { timeLeft, isRunning, reset, stop };
+  const pause = useCallback(() => setIsPaused(true), []);
+  const resume = useCallback(() => setIsPaused(false), []);
+
+  return { timeLeft, isRunning, isPaused, reset, stop, pause, resume };
 }

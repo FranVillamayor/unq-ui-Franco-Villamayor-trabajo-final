@@ -116,7 +116,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  min-height: 200px;
+  min-height: 350px;
+  max-height: 60vh;
+  overflow: hidden;
 }
 
 /* ---------- Word chain ---------- */
@@ -128,6 +130,9 @@ body {
   flex-wrap: wrap;
   gap: 0.5rem;
   align-content: flex-start;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 0.5rem;
 }
 
 .word-chain-item {

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, useRef, useEffect, type FormEvent } from 'react';
 
 interface WordInputProps {
   onSubmit: (word: string) => Promise<boolean>;
@@ -8,14 +8,22 @@ interface WordInputProps {
 
 export function WordInput({ onSubmit, disabled, isLoading }: WordInputProps) {
   const [value, setValue] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+
+
+  useEffect(() => {
+    if (!isLoading && !disabled) {
+      inputRef.current?.focus();
+    }
+  }, [isLoading, disabled]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const trimmed = value.trim();
     if (!trimmed) return;
 
-    const accepted = await onSubmit(trimmed);
-    if (accepted) setValue('');
+    setValue(''); 
+    await onSubmit(trimmed);
   };
 
   const isDisabled = disabled || isLoading;
@@ -23,6 +31,7 @@ export function WordInput({ onSubmit, disabled, isLoading }: WordInputProps) {
   return (
     <form onSubmit={handleSubmit} className="word-input">
       <input
+        ref={inputRef}
         type="text"
         value={value}
         onChange={(e) => setValue(e.target.value)}

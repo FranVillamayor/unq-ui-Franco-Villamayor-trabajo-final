@@ -1,7 +1,6 @@
 import { useWordGame } from './hooks/useWordGame';
 import { WordInput } from './components/WordInput';
 import { WordChain } from './components/WordChain';
-import { Timer } from './components/Timer';
 import { ScoreBoard } from './components/ScoreBoard';
 import { ErrorMessage } from './components/ErrorMessage';
 import { GameOver } from './components/GameOver';
@@ -27,15 +26,18 @@ function App() {
     <main className="app">
       <header className="app-header">
         <h1>Palabras Encadenadas</h1>
+        <p>Formá la cadena más larga antes de que se acabe el tiempo</p>
       </header>
 
-      <ScoreBoard score={score} wordCount={chain.length} />
+      <ScoreBoard
+        score={score}
+        wordCount={chain.length}
+        timeLeft={timeLeft}
+        showTimer={status !== 'idle'}
+        total={TURN_DURATION}
+      />
 
-      {status !== 'idle' && (
-        <Timer timeLeft={timeLeft} total={TURN_DURATION} />
-      )}
-
-      <section className="app-game">
+      <section className="game-area">
         <WordChain chain={chain} />
         <ErrorMessage error={error} rejectedWord={lastRejectedWord} />
         <WordInput

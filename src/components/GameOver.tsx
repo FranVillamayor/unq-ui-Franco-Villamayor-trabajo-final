@@ -1,30 +1,37 @@
+import type { WordEntry } from '../types/game';
+
 interface GameOverProps {
   score: number;
   wordCount: number;
-  chain: { word: string; points: number }[];
+  chain: WordEntry[];
   onRestart: () => void;
 }
 
 export function GameOver({ score, wordCount, chain, onRestart }: GameOverProps) {
   return (
-    <div className="game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
-      <h2 id="game-over-title">¡Partida finalizada!</h2>
-      <p className="game-over-score">
-        Puntaje final: <strong>{score}</strong>
-      </p>
-      <p className="game-over-words">
-        Palabras válidas encadenadas: <strong>{wordCount}</strong>
-      </p>
+    <div className="game-over-overlay">
+      <div className="game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+        <h2 id="game-over-title">¡Se acabó el tiempo!</h2>
 
-      {chain.length > 0 && (
-        <p className="game-over-chain">
-          {chain.map((e) => e.word).join(' → ')}
-        </p>
-      )}
+        <div className="game-over-stats">
+          <div className="game-over-stat">
+            <span className="game-over-stat-label">Puntaje</span>
+            <span className="game-over-stat-value">{score}</span>
+          </div>
+          <div className="game-over-stat">
+            <span className="game-over-stat-label">Palabras</span>
+            <span className="game-over-stat-value">{wordCount}</span>
+          </div>
+        </div>
 
-      <button onClick={onRestart} className="game-over-restart">
-        Jugar de nuevo
-      </button>
+        {chain.length > 0 && (
+          <p className="game-over-chain">
+            {chain.map((e) => e.word).join(' → ')}
+          </p>
+        )}
+
+        <button onClick={onRestart}>Jugar de nuevo</button>
+      </div>
     </div>
   );
 }

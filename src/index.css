@@ -1,0 +1,70 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.scoreboard-item {
+  background: white;
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.scoreboard-label { font-size: 0.75rem; color: #6e6e73; text-transform: uppercase; }
+.scoreboard-value { font-size: 1.5rem; font-weight: 700; }
+
+.timer { display: flex; flex-direction: column; gap: 0.25rem; }
+.timer-label { font-weight: 700; text-align: center; }
+.timer-bar { height: 8px; background: #e5e5ea; border-radius: 4px; overflow: hidden; }
+.timer-bar-fill { height: 100%; background: #34c759; transition: width 1s linear; }
+.timer-low .timer-bar-fill { background: #ff3b30; }
+
+.word-chain { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.word-chain-item { background: white; border-radius: 6px; padding: 0.4rem 0.75rem; display: flex; gap: 0.4rem; }
+.word-chain-points { color: #34c759; font-size: 0.85rem; font-weight: 600; }
+.word-chain-empty { color: #6e6e73; text-align: center; }
+
+.word-input { display: flex; gap: 0.5rem; }
+.word-input input { flex: 1; padding: 0.6rem 0.75rem; border: 1px solid #d2d2d7; border-radius: 6px; font-size: 1rem; }
+.word-input button { padding: 0.6rem 1rem; border: none; border-radius: 6px; background: #0071e3; color: white; font-weight: 600; cursor: pointer; }
+.word-input button:disabled { background: #b0b0b5; cursor: not-allowed; }
+
+.error-message { color: #ff3b30; font-size: 0.9rem; text-align: center; }
+
+.game-over {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1rem; padding: 2rem; text-align: center;
+  background-color: rgba(0,0,0,0.6);
+}
+.game-over > * { background: white; }
+.game-over { color: white; }
+.game-over h2, .game-over p, .game-over button { background: none; color: inherit; }

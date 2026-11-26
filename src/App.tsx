@@ -1,34 +1,59 @@
-import { useWordGame } from "./hooks/useWordGame";
-import { useState } from "react";
+import { useWordGame } from './hooks/useWordGame';
+import { WordInput } from './components/WordInput';
+import { WordChain } from './components/WordChain';
+import { Timer } from './components/Timer';
+import { ScoreBoard } from './components/ScoreBoard';
+import { ErrorMessage } from './components/ErrorMessage';
+import { GameOver } from './components/GameOver';
 
+const TURN_DURATION = 15;
 
 function App() {
-  const game = useWordGame();
-  const [input, setInput] = useState('');
+  const {
+    chain,
+    score,
+    status,
+    error,
+    timeLeft,
+    isLoading,
+    lastRejectedWord,
+    submitWord,
+    resetGame,
+  } = useWordGame();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const ok = await game.submitWord(input);
-    if (ok) setInput('');
-  };
+  const isFinished = status === 'finished';
 
   return (
-    <div style={{ padding: 20 }}>
-      <p>Estado: {game.status}</p>
-      <p>Tiempo: {game.timeLeft}s</p>
-      <p>Puntaje: {game.score}</p>
-      <p>Error: {game.error ?? '—'}</p>
-      <p>Cadena: {game.chain.map((e) => e.word).join(' → ') || '—'}</p>
-      <form onSubmit={handleSubmit}>
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          disabled={game.isLoading || game.status === 'finished'}
+    <main className="app">
+      <header className="app-header">
+        <h1>Palabras Encadenadas</h1>
+      </header>
+
+      <ScoreBoard score={score} wordCount={chain.length} />
+
+      {status !== 'idle' && (
+        <Timer timeLeft={timeLeft} total={TURN_DURATION} />
+      )}
+
+      <section className="app-game">
+        <WordChain chain={chain} />
+        <ErrorMessage error={error} rejectedWord={lastRejectedWord} />
+        <WordInput
+          onSubmit={submitWord}
+          disabled={isFinished}
+          isLoading={isLoading}
         />
-        <button disabled={game.isLoading || game.status === 'finished'}>Enviar</button>
-      </form>
-      <button onClick={game.resetGame}>Reiniciar</button>
-    </div>
+      </section>
+
+      {isFinished && (
+        <GameOver
+          score={score}
+          wordCount={chain.length}
+          chain={chain}
+          onRestart={resetGame}
+        />
+      )}
+    </main>
   );
 }
 

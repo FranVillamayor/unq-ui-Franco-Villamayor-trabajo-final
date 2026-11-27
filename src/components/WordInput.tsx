@@ -4,9 +4,10 @@ interface WordInputProps {
   onSubmit: (word: string) => Promise<boolean>;
   disabled: boolean;
   isLoading: boolean;
+  nextLetter: string | null;
 }
 
-export function WordInput({ onSubmit, disabled, isLoading }: WordInputProps) {
+export function WordInput({ onSubmit, disabled, isLoading, nextLetter }: WordInputProps) {
   const [value, setValue] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -28,6 +29,13 @@ export function WordInput({ onSubmit, disabled, isLoading }: WordInputProps) {
 
   const isDisabled = disabled || isLoading;
 
+
+  const getPlaceholder = () => {
+    if(isDisabled) return ;
+    if(!nextLetter) return 'Ingresa la primera palabra...';
+    return `Escribi una palabra que empiece con "${nextLetter}"...`
+  };
+
   return (
     <form onSubmit={handleSubmit} className="word-input">
       <input
@@ -35,7 +43,7 @@ export function WordInput({ onSubmit, disabled, isLoading }: WordInputProps) {
         type="text"
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        placeholder={isDisabled ? 'Partida finalizada' : 'Ingresá una palabra...'}
+        placeholder={getPlaceholder()}
         disabled={isDisabled}
         autoFocus
         autoComplete="off"

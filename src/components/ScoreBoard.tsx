@@ -4,9 +4,10 @@ interface ScoreBoardProps {
   timeLeft: number;
   showTimer: boolean;
   total: number;
+  nextLetter: string | null;
 }
 
-export function ScoreBoard({ score, wordCount, timeLeft, showTimer, total }: ScoreBoardProps) {
+export function ScoreBoard({ score, timeLeft, showTimer, total, nextLetter }: ScoreBoardProps) {
   const percentage = Math.max(0, Math.min(100, (timeLeft / total) * 100));
   const timerLevel = timeLeft <= 3 ? 'danger' : timeLeft <= 7 ? 'warning' : '';
 
@@ -17,14 +18,14 @@ export function ScoreBoard({ score, wordCount, timeLeft, showTimer, total }: Sco
         <span className="stat-value accent">{score}</span>
       </div>
       <div className="stat-card">
-        <span className="stat-label">Palabras</span>
-        <span className="stat-value">{wordCount}</span>
-      </div>
-      <div className="stat-card">
         <span className="stat-label">Tiempo</span>
         <span className={`stat-value ${showTimer ? timerLevel : ''}`}>
           {showTimer ? `${timeLeft}s` : '—'}
         </span>
+      </div>
+      <div className="stat-card">
+        <span className="stat-label">Siguiente letra</span>
+        <span className="stat-value" style={{ color: nextLetter ? 'var(--accent)' :  'var(--text-muted)'}}>{nextLetter ?? '—'}</span>
       </div>
       {showTimer && (
         <div className="timer-bar-wrap">

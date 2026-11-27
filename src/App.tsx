@@ -22,6 +22,9 @@ function App() {
 
   const isFinished = status === 'finished';
 
+  const lastWord = chain[chain.length - 1]?.word;
+  const nextLetter = lastWord ? lastWord.slice(-1).toUpperCase() : null;
+
   return (
     <main className="app">
       <header className="app-header">
@@ -35,6 +38,7 @@ function App() {
         timeLeft={timeLeft}
         showTimer={status !== 'idle'}
         total={TURN_DURATION}
+        nextLetter={nextLetter}
       />
 
       <section className="game-area">
@@ -44,6 +48,7 @@ function App() {
           onSubmit={submitWord}
           disabled={isFinished}
           isLoading={isLoading}
+          nextLetter={nextLetter}
         />
       </section>
 

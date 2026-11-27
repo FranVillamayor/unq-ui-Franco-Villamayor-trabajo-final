@@ -6,9 +6,9 @@ interface ErrorMessageProps {
 }
 
 const MESSAGES: Record<ErrorType, string> = {
-  not_found: 'La palabra no existe en el diccionario.',
+  not_found: 'La palabra no existe.',
   already_used: 'Esa palabra ya fue utilizada en esta partida.',
-  wrong_chain: 'La palabra debe comenzar con la última letra de la anterior.',
+  wrong_chain: 'La palabra no respeta la cadena de palabras.',
   network: 'No se pudo validar la palabra. Revisá tu conexión e intentá de nuevo.',
 };
 

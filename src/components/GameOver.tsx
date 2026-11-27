@@ -15,11 +15,11 @@ export function GameOver({ score, wordCount, chain, onRestart }: GameOverProps) 
 
         <div className="game-over-stats">
           <div className="game-over-stat">
-            <span className="game-over-stat-label">Puntaje</span>
+            <span className="game-over-stat-label">Puntaje </span>
             <span className="game-over-stat-value">{score}</span>
           </div>
           <div className="game-over-stat">
-            <span className="game-over-stat-label">Palabras</span>
+            <span className="game-over-stat-label">Palabras </span>
             <span className="game-over-stat-value">{wordCount}</span>
           </div>
         </div>

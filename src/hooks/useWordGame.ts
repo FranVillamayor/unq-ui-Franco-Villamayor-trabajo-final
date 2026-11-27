@@ -6,6 +6,7 @@ import {
   getLocalValidationError,
   normalizeWord,
 } from '../utils/validators';
+import { saveScore } from '../utils/leaderboard';
 import { useTimer } from './useTimer';
 
 const INITIAL_STATE: GameState = {
@@ -24,9 +25,13 @@ export function useWordGame() {
 
     if(isLoading) return;
 
-    setState((prev) =>
-      prev.status === 'finished' ? prev : { ...prev, status: 'finished', error: null },
-    );
+    setState((prev) => {
+        if (prev.status === 'finished') return prev;
+        
+        saveScore(prev.score, prev.chain.length);
+        
+        return { ...prev, status: 'finished', error: null };
+    });
     setLastRejectedWord(null);
   }, [isLoading]);
 

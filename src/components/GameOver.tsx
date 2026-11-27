@@ -8,6 +8,7 @@ interface GameOverProps {
 }
 
 export function GameOver({ score, wordCount, chain, onRestart }: GameOverProps) {
+
   return (
     <div className="game-over-overlay">
       <div className="game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title">

@@ -330,6 +330,94 @@ body {
   padding: 0 1rem;
 }
 
+
+
+/* --- Leaderboard --- */
+.leaderboard-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  margin-top: 1rem; /* Separación con el juego */
+}
+
+.leaderboard-title {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.2rem;
+  color: var(--text-main);
+  text-align: center;
+  font-weight: 700;
+}
+
+.leaderboard-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.leaderboard-item.empty {
+  background: transparent;
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+}
+
+/* El puesto */
+.leaderboard-rank {
+  font-weight: 700;
+  color: var(--text-muted);
+  width: 40px; /* Ancho fijo para que se alineen todos */
+  flex-shrink: 0;
+}
+
+/* Los puntajes ocupan el resto del espacio */
+.leaderboard-score {
+  font-weight: 700;
+  color: var(--primary);
+  flex: 1; /* Empuja las palabras a la derecha */
+}
+
+.leaderboard-words {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.leaderboard-placeholder {
+  grid-column: 2 / -1;
+  letter-spacing: 2px;
+  flex: 1;
+  text-align: center;
+}
+
+/* Colores Top 3 */
+.leaderboard-item:nth-child(1) .leaderboard-rank { color: #eab308; }
+.leaderboard-item:nth-child(2) .leaderboard-rank { color: #94a3b8; }
+.leaderboard-item:nth-child(3) .leaderboard-rank { color: #b45309; }
+
+/* Ajuste Mobile muy simple */
+@media (max-width: 600px) {
+  .app { padding: 1.5rem 1rem; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat-card:last-of-type { grid-column: span 2; }
+  .word-input { flex-direction: column; }
+  .word-input button { padding: 1rem; }
+  .game-area { padding: 1rem; height: 350px; }
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   .app { padding: 2rem 1rem; }

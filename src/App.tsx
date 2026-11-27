@@ -5,7 +5,7 @@ import { ScoreBoard } from './components/ScoreBoard';
 import { ErrorMessage } from './components/ErrorMessage';
 import { GameOver } from './components/GameOver';
 import { Leaderboard } from './components/Leaderboard';
-import { useState } from 'react';
+import { useLeaderboard } from './hooks/useLearderboard';
 
 const TURN_DURATION = 15;
 
@@ -24,12 +24,7 @@ function App() {
   } = useWordGame();
 
   const isFinished = status === 'finished';
-  const [leaderboardRefresh, setLeaderboardRefresh] = useState(0);
-
-  const handleRestart = () => {
-    resetGame();
-    setLeaderboardRefresh((prev) => prev + 1);
-  };
+  const { board } = useLeaderboard(score, chain.length, isFinished);
 
   return (
     <main className="app">
@@ -60,7 +55,7 @@ function App() {
       </section>
        
       <div style={{maxWidth: '600px', margin: '0 auto', width: '100%'}}>
-        <Leaderboard refreshTrigger={leaderboardRefresh} />
+        <Leaderboard board={board} />
       </div>
 
       {isFinished && (
@@ -68,7 +63,7 @@ function App() {
           score={score}
           wordCount={chain.length}
           chain={chain}
-          onRestart={handleRestart}
+          onRestart={resetGame}
         />
       )}
     </main>

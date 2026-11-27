@@ -1,16 +1,10 @@
-import { useEffect, useState } from 'react';
-import { getLeaderboard, type ScoreEntry } from '../utils/leaderboard';
+import type { ScoreEntry } from '../utils/leaderboard';
 
 interface LeaderboardProps {
-  refreshTrigger: number; 
+  board: (ScoreEntry | null)[]; 
 }
 
-export function Leaderboard({ refreshTrigger }: LeaderboardProps) {
-  const [board, setBoard] = useState<(ScoreEntry | null)[]>(Array(10).fill(null));
-
-  useEffect(() => {
-    setBoard(getLeaderboard());
-  }, [refreshTrigger]);
+export function Leaderboard({board}: LeaderboardProps) {
 
   return (
     <div className="leaderboard-container">

@@ -18,14 +18,12 @@ function App() {
     timeLeft,
     isLoading,
     lastRejectedWord,
+    nextLetter,
     submitWord,
     resetGame,
   } = useWordGame();
 
   const isFinished = status === 'finished';
-
-  const lastWord = chain[chain.length - 1]?.word;
-  const nextLetter = lastWord ? lastWord.slice(-1).toUpperCase() : null;
   const [leaderboardRefresh, setLeaderboardRefresh] = useState(0);
 
   const handleRestart = () => {

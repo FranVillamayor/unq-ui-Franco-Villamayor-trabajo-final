@@ -20,6 +20,8 @@ export function useWordGame() {
   const [state, setState] = useState<GameState>(INITIAL_STATE);
   const [isLoading, setIsLoading] = useState(false);
   const [lastRejectedWord, setLastRejectedWord] = useState<string | null>(null);
+  const lastWord = state.chain[state.chain.length - 1]?.word;
+  const nextLetter = lastWord ? lastWord.slice(-1).toUpperCase() : null;
 
   const finishGame = useCallback(() => {
 
@@ -106,6 +108,7 @@ export function useWordGame() {
     isRunning,
     isLoading,
     lastRejectedWord,
+    nextLetter,
     submitWord,
     resetGame,
   };

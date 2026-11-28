@@ -1,4 +1,6 @@
 import type { WordEntry } from '../types/game';
+import flechaUrl from '../assets/flecha.svg';
+
 
 interface WordChainProps {
   chain: WordEntry[];
@@ -10,13 +12,26 @@ export function WordChain({ chain }: WordChainProps) {
   }
 
   return (
-    <ol className="word-chain">
+    <div className="word-chain">
       {chain.map((entry, index) => (
-        <li key={`${entry.word}-${index}`} className="word-chain-item">
-          <span className="word-chain-word">{entry.word}</span>
-          <span className="word-chain-points">+{entry.points}</span>
-        </li>
+        <div key={`${entry.word}-${index}`} className="word-chain-row">
+          
+          <div className="word-chain-item">
+            <span className="word-chain-word">{entry.word}</span>
+            <span className="word-chain-points">+{entry.points}</span>
+          </div>
+
+          
+          {index < chain.length - 1 && (
+            <img 
+              src={flechaUrl} 
+              alt="flecha" 
+              className="chain-arrow"
+            />
+          )}
+          
+        </div>
       ))}
-    </ol>
+    </div>
   );
 }

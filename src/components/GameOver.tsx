@@ -1,4 +1,5 @@
 import type { WordEntry } from '../types/game';
+import flechaUrl from '../assets/flecha.svg';
 
 interface GameOverProps {
   score: number;
@@ -26,10 +27,22 @@ export function GameOver({ score, wordCount, chain, onRestart }: GameOverProps) 
         </div>
 
         {chain.length > 0 && (
-          <p className="game-over-chain">
-            {chain.map((e) => e.word).join(' → ')}
-          </p>
+          <div className="game-over-chain">
+            {chain.map((e, index) => (
+              <span key={index} className="game-over-chain-word">
+                {e.word}
+                {index < chain.length - 1 && (
+                  <img 
+                    src={flechaUrl} 
+                    alt="flecha" 
+                    className="chain-arrow" 
+                  />
+                )}
+              </span>
+            ))}
+          </div>
         )}
+
 
         <button onClick={onRestart}>Jugar de nuevo</button>
       </div>

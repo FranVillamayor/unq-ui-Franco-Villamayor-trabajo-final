@@ -55,7 +55,7 @@ body {
   font-size: 1rem;
 }
 
-/* ---------- Stats ---------- */
+/* ---------- Stats (Puntaje, Timer, Letra) ---------- */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -135,8 +135,13 @@ body {
   align-content: flex-start;
   flex: 1;
   overflow-y: auto;
-  max-height: 250px;
   padding-right: 0.5rem;
+}
+
+.word-chain-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .word-chain-item {
@@ -170,6 +175,15 @@ body {
   text-align: center;
   margin: auto 0;
   font-size: 0.95rem;
+}
+
+/* --- Flechas de la Cadena --- */
+.chain-arrow {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  /* Convierte la flecha blanca del SVG en un gris visible */
+  filter: invert(45%) sepia(10%) saturate(800%) hue-rotate(180deg);
 }
 
 /* ---------- Input ---------- */
@@ -228,7 +242,7 @@ body {
   font-weight: 500;
 }
 
-
+/* ---------- Game Over (Modal) ---------- */
 .game-over-overlay {
   position: fixed;
   inset: 0;
@@ -297,7 +311,6 @@ body {
   line-height: 1;
 }
 
-/* El botón de Jugar de Nuevo */
 .game-over button {
   width: 100%;
   margin-top: 1rem;
@@ -320,6 +333,11 @@ body {
 }
 
 .game-over-chain {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
   color: var(--text-muted);
   font-size: 0.9rem;
   line-height: 1.6;
@@ -330,16 +348,26 @@ body {
   padding: 0 1rem;
 }
 
+.game-over-chain-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 
+/* Achicamos un poquito la flecha en el modal */
+.game-over-chain .chain-arrow {
+  width: 14px;
+  height: 14px;
+}
 
-/* --- Leaderboard --- */
+/* ---------- Leaderboard ---------- */
 .leaderboard-container {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  margin-top: 1rem; /* Separación con el juego */
+  margin-top: 1rem;
 }
 
 .leaderboard-title {
@@ -375,19 +403,17 @@ body {
   color: var(--text-muted);
 }
 
-/* El puesto */
 .leaderboard-rank {
   font-weight: 700;
   color: var(--text-muted);
-  width: 40px; /* Ancho fijo para que se alineen todos */
+  width: 40px;
   flex-shrink: 0;
 }
 
-/* Los puntajes ocupan el resto del espacio */
 .leaderboard-score {
   font-weight: 700;
   color: var(--primary);
-  flex: 1; /* Empuja las palabras a la derecha */
+  flex: 1;
 }
 
 .leaderboard-words {
@@ -397,10 +423,9 @@ body {
 }
 
 .leaderboard-placeholder {
-  grid-column: 2 / -1;
-  letter-spacing: 2px;
   flex: 1;
   text-align: center;
+  letter-spacing: 2px;
 }
 
 /* Colores Top 3 */
@@ -408,7 +433,7 @@ body {
 .leaderboard-item:nth-child(2) .leaderboard-rank { color: #94a3b8; }
 .leaderboard-item:nth-child(3) .leaderboard-rank { color: #b45309; }
 
-/* Ajuste Mobile muy simple */
+/* ---------- Responsive (Unificado) ---------- */
 @media (max-width: 600px) {
   .app { padding: 1.5rem 1rem; }
   .stats { grid-template-columns: 1fr 1fr; }
@@ -416,15 +441,5 @@ body {
   .word-input { flex-direction: column; }
   .word-input button { padding: 1rem; }
   .game-area { padding: 1rem; height: 350px; }
-}
-
-/* Responsive */
-@media (max-width: 600px) {
-  .app { padding: 2rem 1rem; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  .stat-card:last-of-type { grid-column: span 2; }
-  .word-input { flex-direction: column; }
-  .word-input button { padding: 1rem; }
-  .game-area { padding: 1.5rem; }
   .game-over-stats { flex-direction: column; gap: 0.75rem; }
 }

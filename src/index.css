@@ -111,6 +111,10 @@ body {
 .timer-bar-fill.warning { background: var(--warning); }
 .timer-bar-fill.danger { background: var(--danger); }
 
+/* Colores de texto de ScoreBoard */
+.text-accent { color: var(--primary); }
+.text-muted { color: var(--text-muted); }
+
 /* ---------- Game Area ---------- */
 .game-area {
   background: var(--surface);
@@ -354,7 +358,7 @@ body {
   gap: 6px;
 }
 
-/* Achicamos un poquito la flecha en el modal */
+/* Achico un poquito la flecha en el modal */
 .game-over-chain .chain-arrow {
   width: 14px;
   height: 14px;
@@ -433,7 +437,7 @@ body {
 .leaderboard-item:nth-child(2) .leaderboard-rank { color: #94a3b8; }
 .leaderboard-item:nth-child(3) .leaderboard-rank { color: #b45309; }
 
-/* ---------- Responsive (Unificado) ---------- */
+/* ---------- Responsive ---------- */
 @media (max-width: 600px) {
   .app { padding: 1.5rem 1rem; }
   .stats { grid-template-columns: 1fr 1fr; }

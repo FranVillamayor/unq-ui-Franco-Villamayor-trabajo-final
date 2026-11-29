@@ -36,7 +36,6 @@ function App() {
       
       <ScoreBoard
         score={score}
-        wordCount={chain.length}
         timeLeft={timeLeft}
         showTimer={status !== 'idle'}
         total={TURN_DURATION}

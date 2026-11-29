@@ -1,6 +1,5 @@
 interface ScoreBoardProps {
   score: number;
-  wordCount: number;
   timeLeft: number;
   showTimer: boolean;
   total: number;
@@ -25,7 +24,9 @@ export function ScoreBoard({ score, timeLeft, showTimer, total, nextLetter }: Sc
       </div>
       <div className="stat-card">
         <span className="stat-label">Siguiente letra</span>
-        <span className="stat-value" style={{ color: nextLetter ? 'var(--accent)' :  'var(--text-muted)'}}>{nextLetter ?? '—'}</span>
+        <span className={`stat-value ${nextLetter ? 'text-accent' : 'text-muted'}`}>
+            {nextLetter ?? '—'}
+        </span>
       </div>
       {showTimer && (
         <div className="timer-bar-wrap">
